@@ -1,72 +1,72 @@
 # Lola Client
 
-Frontend for the Lola business management system: sales (point of sale and invoicing), products and services, and the skeleton of the remaining modules (purchases, inventory, finance, cash register and reports). It is not connected to a backend yet: data comes from in-memory adapters behind interfaces, so the UI works end to end without an API.
+Frontend del sistema de gestión comercial Lola: ventas (punto de venta y facturación), productos y servicios, y el esqueleto del resto de los módulos (compras, inventario, finanzas, caja y reportes). Todavía no está conectado a un backend: los datos vienen de adaptadores en memoria detrás de interfaces, así que la UI funciona de punta a punta sin API.
 
-## Quick start
+## Inicio rápido
 
-Requirements: Node.js 20 or later and [pnpm](https://pnpm.io) (the project's only package manager).
+Requisitos: Node.js 20 o superior y [pnpm](https://pnpm.io) (único gestor de paquetes del proyecto).
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The root redirects to `/ventas`.
+Abrir [http://localhost:3000](http://localhost:3000). La raíz redirige a `/ventas`.
 
 ## Scripts
 
-| Command | What it does |
-|---------|--------------|
-| `pnpm dev` | Development server (Turbopack) |
-| `pnpm build` | Production build |
-| `pnpm start` | Serves the production build |
+| Comando | Qué hace |
+|---------|----------|
+| `pnpm dev` | Servidor de desarrollo (Turbopack) |
+| `pnpm build` | Build de producción |
+| `pnpm start` | Sirve el build de producción |
 | `pnpm lint` | ESLint |
 
 ## Stack
 
-| Area | Technology |
+| Área | Tecnología |
 |------|------------|
 | Framework | Next.js 16 (App Router) + React 19 |
-| Language | TypeScript |
-| Styling | Tailwind CSS 4 with design tokens in `app/globals.css` |
-| Icons | lucide-react |
+| Lenguaje | TypeScript |
+| Estilos | Tailwind CSS 4 con design tokens en `app/globals.css` |
+| Íconos | lucide-react |
 
-> Next.js 16 ships breaking changes from earlier versions. Before writing code, read the relevant guide in `node_modules/next/dist/docs/` (see `AGENTS.md`).
+> Next.js 16 trae cambios incompatibles con versiones anteriores. Antes de escribir código, revisar la guía correspondiente en `node_modules/next/dist/docs/` (ver `AGENTS.md`).
 
-## Module status
+## Estado de los módulos
 
-| Module | Route | Status |
-|--------|-------|--------|
-| Sales | `/ventas`, `/ventas/nueva-factura` | Implemented (in-memory data) |
-| Products | `/productos`, `/productos/abm-productos`, `/productos/abm-categorias` | Implemented (in-memory data) |
-| Credit note, sales history, quote | `/ventas/*` | Placeholder |
-| Purchases, inventory, finance, cash register, reports | `/compras`, `/inventario`, ... | Placeholder |
+| Módulo | Ruta | Estado |
+|--------|------|--------|
+| Ventas | `/ventas`, `/ventas/nueva-factura` | Implementado (datos en memoria) |
+| Productos | `/productos`, `/productos/abm-productos`, `/productos/abm-categorias` | Implementado (datos en memoria) |
+| Nota de crédito, historial de ventas, presupuesto | `/ventas/*` | Placeholder |
+| Compras, inventario, finanzas, caja, reportes | `/compras`, `/inventario`, ... | Placeholder |
 
-## Structure
+## Estructura
 
 ```
-app/          Routes only. Each page mounts a feature screen.
-features/     One folder per business area (sales, products):
+app/          Solo rutas. Cada página monta la pantalla de una feature.
+features/     Una carpeta por área de negocio (sales, products):
                 domain/ · application/ports/ · infrastructure/ · ui/
-shared/       Design system (atoms, molecules), layout and utilities.
-design/       Reference screen captures.
-docs/         Architecture and backend integration.
+shared/       Design system (atoms, molecules), layout y utilidades.
+design/       Capturas de las pantallas de referencia.
+docs/         Arquitectura e integración con el backend.
 ```
 
-The project combines screaming architecture, lightweight hexagonal (ports & adapters), atomic design and container-presentational. Details and rules live in [docs/architecture.md](docs/architecture.md).
+El proyecto combina screaming architecture, hexagonal liviana (ports & adapters), atomic design y container-presentational. El detalle y las reglas están en [docs/architecture.md](docs/architecture.md).
 
-## Connecting the backend
+## Conectar el backend
 
-Each feature reaches data only through ports. To switch to the real API:
+Cada feature accede a datos solo a través de ports. Para pasar a la API real:
 
-1. Implement the port with an HTTP adapter in `features/<feature>/infrastructure/`.
-2. Swap the adapter in `features/<feature>/infrastructure/index.ts`.
-3. Resolve the open questions and remove the `TODO(backend)` markers.
+1. Implementar el port con un adaptador HTTP en `features/<feature>/infrastructure/`.
+2. Cambiar el adaptador en `features/<feature>/infrastructure/index.ts`.
+3. Resolver las preguntas abiertas y eliminar los `TODO(backend)`.
 
-Contracts, data shapes and pending questions: [docs/backend-integration.md](docs/backend-integration.md).
+Contratos, estructuras de datos y preguntas pendientes: [docs/backend-integration.md](docs/backend-integration.md).
 
-## Conventions
+## Convenciones
 
-- Commits follow [Conventional Commits](https://www.conventionalcommits.org).
-- Styles use design tokens only; no hardcoded colors. Mobile-first layout.
-- New features: follow the checklist in [docs/architecture.md](docs/architecture.md#checklist-para-nuevas-features).
+- Commits con [Conventional Commits](https://www.conventionalcommits.org).
+- Estilos solo con design tokens; nada de colores hardcodeados. Layout mobile first.
+- Nuevas features: seguir el checklist de [docs/architecture.md](docs/architecture.md#checklist-para-nuevas-features).
