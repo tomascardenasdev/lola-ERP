@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lola Client
 
-## Getting Started
+Frontend for the Lola business management system: sales (point of sale and invoicing), products and services, and the skeleton of the remaining modules (purchases, inventory, finance, cash register and reports). It is not connected to a backend yet: data comes from in-memory adapters behind interfaces, so the UI works end to end without an API.
 
-First, run the development server:
+## Quick start
+
+Requirements: Node.js 20 or later and [pnpm](https://pnpm.io) (the project's only package manager).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The root redirects to `/ventas`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+|---------|--------------|
+| `pnpm dev` | Development server (Turbopack) |
+| `pnpm build` | Production build |
+| `pnpm start` | Serves the production build |
+| `pnpm lint` | ESLint |
 
-## Learn More
+## Stack
 
-To learn more about Next.js, take a look at the following resources:
+| Area | Technology |
+|------|------------|
+| Framework | Next.js 16 (App Router) + React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 with design tokens in `app/globals.css` |
+| Icons | lucide-react |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> Next.js 16 ships breaking changes from earlier versions. Before writing code, read the relevant guide in `node_modules/next/dist/docs/` (see `AGENTS.md`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Module status
 
-## Deploy on Vercel
+| Module | Route | Status |
+|--------|-------|--------|
+| Sales | `/ventas`, `/ventas/nueva-factura` | Implemented (in-memory data) |
+| Products | `/productos`, `/productos/abm-productos`, `/productos/abm-categorias` | Implemented (in-memory data) |
+| Credit note, sales history, quote | `/ventas/*` | Placeholder |
+| Purchases, inventory, finance, cash register, reports | `/compras`, `/inventario`, ... | Placeholder |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/          Routes only. Each page mounts a feature screen.
+features/     One folder per business area (sales, products):
+                domain/ · application/ports/ · infrastructure/ · ui/
+shared/       Design system (atoms, molecules), layout and utilities.
+design/       Reference screen captures.
+docs/         Architecture and backend integration.
+```
+
+The project combines screaming architecture, lightweight hexagonal (ports & adapters), atomic design and container-presentational. Details and rules live in [docs/architecture.md](docs/architecture.md).
+
+## Connecting the backend
+
+Each feature reaches data only through ports. To switch to the real API:
+
+1. Implement the port with an HTTP adapter in `features/<feature>/infrastructure/`.
+2. Swap the adapter in `features/<feature>/infrastructure/index.ts`.
+3. Resolve the open questions and remove the `TODO(backend)` markers.
+
+Contracts, data shapes and pending questions: [docs/backend-integration.md](docs/backend-integration.md).
+
+## Conventions
+
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org).
+- Styles use design tokens only; no hardcoded colors. Mobile-first layout.
+- New features: follow the checklist in [docs/architecture.md](docs/architecture.md#checklist-para-nuevas-features).
